@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Closed-loop hypothesis generation and testing — Oliver Contier</title>
+  <meta name="description" content="Closed-loop hypothesis generation and testing for characterizing representations in visually responsive brain regions — Oliver Contier"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="256x256" href="assets/favicon-256.png">
+  <link rel="apple-touch-icon" href="assets/favicon-256.png">
+  <link rel="stylesheet" href="work.css">
+  <style>
+    .nav-burger { display: none; background: none; border: none; cursor: pointer; padding: 6px; }
+    .nav-burger span { display: block; width: 22px; height: 2px; background: var(--fg); margin: 4px 0; border-radius: 1px; transition: all 0.2s; }
+
+    .mobile-nav { display: none; flex-direction: column; gap: 4px; padding: 12px var(--px) 16px; background: rgba(255,253,248,0.98); border-bottom: 1px solid var(--border); }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a { font-size: 16px; font-weight: 500; color: var(--fg); text-decoration: none; padding: 8px 0; border-bottom: 1px solid var(--border); }
+    .mobile-nav a:last-child { border: none; }
+
+    /* ── Responsive ── */
+html { scroll-behavior:auto }
+body { --muted:rgba(16,12,30,.58); }
+:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+#closed-loop {display:block;padding:clamp(23px,2.4vw,36px) var(--px) 36px;scroll-margin-top:72px}
+#closed-loop .breadcrumb {margin-bottom:clamp(22px,2vw,32px)}
+#closed-loop article {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:4.7vw;align-items:start}
+#closed-loop .meta-journal {text-decoration:none}
+#closed-loop .meta-journal:hover {text-decoration:underline}
+#closed-loop .article-meta-top {gap:11px;margin-bottom:19px}
+#closed-loop .article-title {max-width:unset;font-size:clamp(32px,3vw,54px);line-height:1.09;letter-spacing:-.02em;margin-bottom:18px}
+#closed-loop .article-title .em {display:block;text-wrap:balance}
+#closed-loop .article-byline {font-size:clamp(14px,1.08vw,17px)}
+#closed-loop .article-byline .au {white-space:nowrap}
+.summary {margin-top:clamp(22px,2vw,36px);padding-top:clamp(19px,1.9vw,31px);border-top:1px solid var(--border);display:grid;gap:clamp(15px,1.3vw,24px)}
+.summary p {color:rgba(16,12,30,.81);font-size:clamp(16px,1.2vw,20px);line-height:1.62;text-wrap:pretty}
+#closed-loop .figure {width:100%;padding:0;gap:10px}
+#closed-loop img {height:auto}
+#closed-loop figcaption {grid-template-columns:43px 1fr;gap:5px}
+#closed-loop figcaption a {color:inherit;text-decoration:none}
+#closed-loop figcaption a:hover {color:var(--accent);text-decoration:underline}
+@media(max-width:1000px){#closed-loop article{grid-template-columns:1fr;row-gap:32px;max-width:730px;margin:auto}#closed-loop .article-title{font-size:clamp(30px,5.3vw,44px)}}
+@media(max-width:640px){.nav-burger{display:block}.article-meta-top{row-gap:8px}#closed-loop .article-title{font-size:clamp(27px,7vw,34px)}#closed-loop .meta-tags{flex-basis:100%}#closed-loop .meta-tag{padding:3px 9px}#closed-loop .article-title .em{display:inline}#closed-loop figcaption{font-size:12px}.summary p{line-height:1.58}}
+  </style>
+</head>
+<body>
+<header>
+  <nav class="nav">
+    <div class="nav-left">
+      <span class="nav-dot">·</span>
+      <a class="nav-name" href="index.html">Oliver Contier</a>
+    </div>
+    <div class="nav-links">
+      <a href="index.html#about">About</a>
+      <a href="index.html#work">Research</a>
+      <a href="index.html#background">Background</a>
+      <a href="index.html#publications">Publications</a>
+    </div>
+    <button class="nav-burger" id="burger" aria-controls="mobile-nav" aria-expanded="false" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <nav class="mobile-nav" id="mobile-nav">
+    <a href="index.html#about">About</a>
+    <a href="index.html#work">Research</a>
+    <a href="index.html#background">Background</a>
+    <a href="index.html#publications">Publications</a>
+  </nav>
+</header>
+<main id="closed-loop">
+  <a class="breadcrumb" href="index.html#work"><span class="arrow">←</span> Selected work</a>
+  <article>
+    <div class="story">
+      <div class="article-meta-top">
+        <a class="meta-journal" href="https://doi.org/10.1016/j.cub.2026.11.039" target="_blank" rel="noopener">Current Biology</a>
+        <span class="meta-year">2026</span>
+        <div class="meta-tags"><span class="meta-tag">face perception</span><span class="meta-tag">fMRI</span><span class="meta-tag">modeling</span></div>
+      </div>
+      <h1 class="article-title"><span class="em">Closed-loop hypothesis generation and testing</span> for characterizing representations in visually responsive brain regions</h1>
+      <p class="article-byline"><span class="au">Contier, O.</span>, <span class="au">Fujimori, S.</span>, <span class="au">Ratan Murty, N.A.</span> &amp; <span class="au">Hebart, M.N.</span></p>
+      <div class="summary">
+        <p>How can we discover what a visual brain region represents when each experiment can test only a few ideas? Our closed-loop approach uses a predictive model of visually responsive brain regions to generate hypotheses for targeted experiments.</p>
+        <p>We applied this approach to the human fusiform face area (FFA). From similarities among predicted activity patterns for 26,107 photographs, we derived 15 interpretable hypothesized dimensions. We showcase how readily available open fMRI datasets can be used for straightforward hypothesis screening.</p>
+        <p>We then selected images to test each dimension in a new fMRI experiment. In all six participants, human faces, animal faces and rectilinear scenes each evoked a distinct pattern of FFA activity that generalized to new images.</p>
+      </div>
+    </div>
+    <figure class="figure">
+      <img src="assets/fig-closed-loop-1.webp" width="2200" height="2574" alt="A. An encoding model trained on brain recordings generates predictions that guide a targeted experiment. B. Example images and word clouds illustrate 15 hypothesized dimensions, including human faces, animal faces and rectilinear scenes.">
+      <figcaption><span class="fignum">Fig. 1</span><span>The closed-loop approach and the 15 hypothesized dimensions in the FFA. <a href="https://doi.org/10.1016/j.cub.2026.11.039" target="_blank" rel="noopener">Contier et al., <em>Current Biology</em> (2026).</a></span></figcaption>
+    </figure>
+  </article>
+</main>
+
+<footer>
+  <p>© <span id="year"></span> Oliver Contier</p>
+  <div class="footer-links">
+    <a href="mailto:oliver.contier@ru.nl">Email</a>
+    <a href="https://scholar.google.com/scholar?q=Oliver+Contier" target="_blank" rel="noopener">Scholar</a>
+    <a href="https://orcid.org/0000-0002-2983-4709" target="_blank" rel="noopener">ORCID</a>
+    <a href="https://github.com/oliver-contier/" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</footer>
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+const menu = document.getElementById('mobile-nav'), burger = document.getElementById('burger');
+burger.addEventListener('click', () => burger.setAttribute('aria-expanded', menu.classList.toggle('open')));
+menu.addEventListener('click', () => { menu.classList.remove('open'); burger.setAttribute('aria-expanded','false'); });
+</script>
+</body>
+</html>
