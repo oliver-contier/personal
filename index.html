@@ -848,6 +848,38 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.cont
       return x;
     }
 
+    // Sample one reproducible 4-D standard normal cloud, independent of lobe color.
+    function gaussianScatter() {
+      let seed=3272;
+      function uniform() {
+        seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+        return (seed+.5)/4294967296;
+      }
+      function normalPair() {
+        const radius=Math.sqrt(-2*Math.log(uniform()));
+        const angle=2*Math.PI*uniform();
+        return [radius*Math.cos(angle),radius*Math.sin(angle)];
+      }
+      // Project to two principal axes and rotate them in the image plane.
+      const tilt=-.34, cos=Math.cos(tilt), sin=Math.sin(tilt);
+      function project([a,b]) {
+        const x=a*W*.166, y=b*H*.134;
+        return [cos*x-sin*y,sin*x+cos*y];
+      }
+      for(const d of dots) {
+        const [x,y]=project(normalPair());
+        d.sx=W/2+x; d.sy=H/2+y;
+        [d.u,d.v]=project(normalPair());
+      }
+    }
+
+    // Rock the projection through the remaining two dimensions smoothly.
+    function scatterOffset(d, now) {
+      const angle=.23*Math.sin(2*Math.PI*now/14000);
+      const c=Math.cos(angle)-1, s=Math.sin(angle);
+      return [(d.sx-W/2)*c+d.u*s, (d.sy-H/2)*c+d.v*s];
+    }
+
     function init() {
       const w=canvas.clientWidth, h=canvas.clientHeight;
       if (!w || !h) return;
@@ -872,6 +904,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.cont
           dS: 0.00022 + Math.random()*0.0003,
         });
       });
+      gaussianScatter();
       if (!buildBrainPts()) {
         canvas.parentElement.classList.remove('animating');
         return;
@@ -886,10 +919,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.cont
         Math.cos(now*d.dS*.7 + d.phase+1) * d.dR * amp,
       ];
       if (state==='scatter') {
-        const [dx,dy]=dr(1); return [d.sx+dx, d.sy+dy];
+        const [dx,dy]=scatterOffset(d,now); return [d.sx+dx, d.sy+dy];
       }
       if (state==='toBrain')   {
-        const t=ease(el/DUR.toBrain); const [dx,dy]=dr(1-t);
+        const t=ease(el/DUR.toBrain);
+        const [dx,dy]=scatterOffset(d,now).map(v=>v*(1-t));
         return [d.sx+dx+(d.brX-d.sx)*t, d.sy+dy+(d.brY-d.sy)*t];
       }
       if (state==='brain')     { return [d.brX, d.brY]; }
@@ -900,7 +934,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.cont
       if (state==='cluster')   { const [dx,dy]=dr(1); return [d.clX+dx, d.clY+dy]; }
       if (state==='toScatter') {
         const t=ease(el/DUR.toScatter); const [dx,dy]=dr(1-t);
-        return [d.clX+dx+(d.sx-d.clX)*t, d.clY+dy+(d.sy-d.clY)*t];
+        const [sx,sy]=scatterOffset(d,now);
+        return [d.clX+dx+(d.sx+sx-d.clX)*t, d.clY+dy+(d.sy+sy-d.clY)*t];
       }
       return [d.sx, d.sy];
     }
