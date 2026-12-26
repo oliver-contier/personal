@@ -21,32 +21,32 @@
     .mobile-nav a { font-size: 16px; font-weight: 500; color: var(--fg); text-decoration: none; padding: 8px 0; border-bottom: 1px solid var(--border); }
     .mobile-nav a:last-child { border: none; }
 
-    /* ── Responsive ── */
-html { scroll-behavior:auto }
-body { --muted:rgba(16,12,30,.58); }
-:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
-#closed-loop {display:block;padding:clamp(23px,2.4vw,36px) var(--px) 36px;scroll-margin-top:72px}
-#closed-loop .breadcrumb {margin-bottom:clamp(22px,2vw,32px)}
-#closed-loop article {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:4.7vw;align-items:start}
-#closed-loop .meta-journal {text-decoration:none}
-#closed-loop .meta-journal:hover {text-decoration:underline}
-#closed-loop .article-meta-top {gap:11px;margin-bottom:19px}
-#closed-loop .article-title {max-width:unset;font-size:clamp(32px,3vw,54px);line-height:1.09;letter-spacing:-.02em;margin-bottom:18px}
-#closed-loop .article-title .em {display:block;text-wrap:balance}
-#closed-loop .article-byline {font-size:clamp(14px,1.08vw,17px)}
-#closed-loop .article-byline .au {white-space:nowrap}
-.summary {margin-top:clamp(22px,2vw,36px);padding-top:clamp(19px,1.9vw,31px);border-top:1px solid var(--border);display:grid;gap:clamp(15px,1.3vw,24px)}
-.summary p {color:rgba(16,12,30,.81);font-size:clamp(16px,1.2vw,20px);line-height:1.62;text-wrap:pretty}
-#closed-loop .figure {width:100%;padding:0;gap:10px}
-#closed-loop img {height:auto}
-#closed-loop figcaption {grid-template-columns:43px 1fr;gap:5px}
-#closed-loop figcaption a {color:inherit;text-decoration:none}
-#closed-loop figcaption a:hover {color:var(--accent);text-decoration:underline}
-@media(max-width:1000px){#closed-loop article{grid-template-columns:1fr;row-gap:32px;max-width:730px;margin:auto}#closed-loop .article-title{font-size:clamp(30px,5.3vw,44px)}}
-@media(max-width:640px){.nav-burger{display:block}.article-meta-top{row-gap:8px}#closed-loop .article-title{font-size:clamp(27px,7vw,34px)}#closed-loop .meta-tags{flex-basis:100%}#closed-loop .meta-tag{padding:3px 9px}#closed-loop .article-title .em{display:inline}#closed-loop figcaption{font-size:12px}.summary p{line-height:1.58}}
+    body { --muted: rgba(16,12,30,0.58); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .meta-journal { text-decoration: none; }
+    .meta-journal:hover { text-decoration: underline; }
+    .article-title { max-width: 29ch; }
+    .article-byline .au { white-space: nowrap; }
+    .article-body > * { min-width: 0; }
+    .figure img { height: auto; }
+    .figure img.plot { padding: clamp(6px, 1.1vw, 14px); }
+    figcaption { grid-template-columns: max-content 1fr; }
+    figcaption a { white-space: nowrap; }
+    @media (max-width: 640px) {
+      .nav-burger { display: block; }
+      .article-title { font-size: clamp(26px, 7.55vw, 36px); }
+      .meta-tags { flex-basis: 100%; }
+      .statstrip > div { padding: 18px 12px; }
+      .statstrip .l { letter-spacing: .04em; }
+    }
+    @media (max-width: 365px) {
+      .statstrip .n { font-size: 19px; }
+      .statstrip .l { font-size: 10px; }
+    }
   </style>
 </head>
 <body>
+
 <header>
   <nav class="nav">
     <div class="nav-left">
@@ -70,28 +70,125 @@ body { --muted:rgba(16,12,30,.58); }
     <a href="index.html#publications">Publications</a>
   </nav>
 </header>
+
 <main id="closed-loop">
-  <a class="breadcrumb" href="index.html#work"><span class="arrow">←</span> Selected work</a>
-  <article>
-    <div class="story">
-      <div class="article-meta-top">
-        <a class="meta-journal" href="https://doi.org/10.1016/j.cub.2026.11.039" target="_blank" rel="noopener">Current Biology</a>
-        <span class="meta-year">2026</span>
-        <div class="meta-tags"><span class="meta-tag">face perception</span><span class="meta-tag">fMRI</span><span class="meta-tag">modeling</span></div>
-      </div>
-      <h1 class="article-title"><span class="em">Closed-loop hypothesis generation and testing</span> for characterizing representations in visually responsive brain regions</h1>
-      <p class="article-byline"><span class="au">Contier, O.</span>, <span class="au">Fujimori, S.</span>, <span class="au">Ratan Murty, N.A.</span> &amp; <span class="au">Hebart, M.N.</span></p>
-      <div class="summary">
-        <p>How can we discover what a visual brain region represents when each experiment can test only a few ideas? Our closed-loop approach uses a predictive model of visually responsive brain regions to generate hypotheses for targeted experiments.</p>
-        <p>We applied this approach to the human fusiform face area (FFA). From similarities among predicted activity patterns for 26,107 photographs, we derived 15 interpretable hypothesized dimensions. We showcase how readily available open fMRI datasets can be used for straightforward hypothesis screening.</p>
-        <p>We then selected images to test each dimension in a new fMRI experiment. In all six participants, human faces, animal faces and rectilinear scenes each evoked a distinct pattern of FFA activity that generalized to new images.</p>
-      </div>
+<section class="article-hero">
+  <a class="breadcrumb" href="index.html#work">
+    <span class="arrow">←</span> Selected work
+  </a>
+  <div class="article-meta-top">
+    <a class="meta-journal" href="https://doi.org/10.1016/j.cub.2026.11.039" target="_blank" rel="noopener">Current Biology</a>
+    <span class="meta-year">2026</span>
+    <div class="meta-tags">
+      <span class="meta-tag">fMRI</span>
+      <span class="meta-tag">science automation</span>
+      <span class="meta-tag">multidimensional representation</span>
     </div>
+  </div>
+  <h1 class="article-title">
+    <span class="em">Closed-loop hypothesis generation and testing</span> for characterizing representations in visually responsive brain regions
+  </h1>
+  <p class="article-byline">
+    <span class="au">Contier, O.</span>, <span class="au">Fujimori, S.</span>, <span class="au">Ratan Murty, N.A.</span> &amp; <span class="au">Hebart, M.N.</span>
+  </p>
+</section>
+
+<article class="article-body">
+  <p class="lede">
+    <span class="em">What information does a visual brain region represent?</span> Targeted experiments allow rigorous tests of a few hypotheses at a time. Large-scale studies can sample thousands of images, but may lack the specific comparisons needed to distinguish competing hypotheses.
+  </p>
+
+  <p>
+    Our <em>closed-loop approach</em> combines the strengths of both. We use a predictive model of visually responsive brain regions to generate hypotheses <em>in silico</em>, then design targeted experiments to test them with fMRI.
+  </p>
+
+  <p>
+    We started with the fusiform face area (FFA). Could we recover its well-established preference for faces and discover other dimensions of its response?
+  </p>
+
+  <p>
+    Using an encoding model trained on human fMRI data, we predicted FFA activity patterns for 26,107 natural images from THINGS. For each of four million image triplets, we identified the <em>odd one out</em> — the image whose predicted pattern differed most from the other two. Fitting a similarity model to these simulated choices yielded 15 interpretable hypothesized dimensions. Human and animal faces emerged as separate dimensions, alongside others related to body parts, food, and scenes.
+  </p>
+
+  <div class="wide">
     <figure class="figure">
       <img src="assets/fig-closed-loop-1.webp" width="2200" height="2574" alt="A. An encoding model trained on brain recordings generates predictions that guide a targeted experiment. B. Example images and word clouds illustrate 15 hypothesized dimensions, including human faces, animal faces and rectilinear scenes.">
-      <figcaption><span class="fignum">Fig. 1</span><span>The closed-loop approach and the 15 hypothesized dimensions in the FFA. <a href="https://doi.org/10.1016/j.cub.2026.11.039" target="_blank" rel="noopener">Contier et al., <em>Current Biology</em> (2026).</a></span></figcaption>
+      <figcaption>
+        <span class="fignum">Fig 1</span>
+        <span><b>From model predictions to experimental tests.</b> (A) Predicted brain responses guide the design of a targeted fMRI experiment. (B) Example images and word clouds illustrate the 15 hypothesized dimensions derived from predicted FFA responses. Contier et al., <em>Current Biology</em> (2026) · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></span>
+      </figcaption>
     </figure>
-  </article>
+  </div>
+
+  <div class="statstrip">
+    <div><span class="n">26,107</span><span class="l">THINGS images</span></div>
+    <div><span class="n">4M</span><span class="l">Simulated choices</span></div>
+    <div><span class="n">15</span><span class="l">Candidate dimensions</span></div>
+    <div><span class="n">6</span><span class="l">Participants in the targeted study</span></div>
+  </div>
+
+  <h2>What we found</h2>
+
+  <p>
+    With THINGS-fMRI, we showcase how readily available open fMRI datasets can be used for straightforward hypothesis screening. Together, the dimensions predicted FFA responses to held-out images in all three participants. The difference in mean FFA activity between high- and low-scoring images was largest for human faces, followed by animal faces and body parts.
+  </p>
+
+  <div class="wide">
+    <figure class="figure">
+      <img class="plot" src="assets/fig-closed-loop-2.jpg" width="3334" height="2403" alt="Encoding models predict FFA responses to held-out images in three participants. The human face dimension shows the largest difference in mean response between high- and low-scoring images.">
+      <figcaption>
+        <span class="fignum">Fig 2</span>
+        <span><b>Screening hypotheses with THINGS-fMRI.</b> (A) In each fold, we trained encoding models on 6,480 images and tested them on 2,160 held-out images. (B) Prediction accuracy across FFA voxels for each participant. (C) Mean FFA response differences between the 75 highest- and 75 lowest-scoring images on each dimension. Contier et al., <em>Current Biology</em> (2026) · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></span>
+      </figcaption>
+    </figure>
+  </div>
+
+  <p>
+    Even large datasets can sample some dimensions too sparsely to test them directly. To close the loop, we selected two sets of high-scoring images for each dimension, drawing the sets from different object categories. In a new fMRI experiment, we asked whether FFA activity patterns were more similar within a dimension than across dimensions, even when the objects changed.
+  </p>
+
+  <p>
+    The experiment revealed selective activation patterns in the FFA for many of the hypothesized dimensions. We found the strongest and most consistent effects for human faces, animal faces, and rectilinear scenes. For these three dimensions, the patterns generalized across object categories in all six participants.
+  </p>
+
+  <div class="wide">
+    <figure class="figure">
+      <img class="plot" src="assets/fig-closed-loop-3.jpg" width="3321" height="1983" alt="A targeted fMRI experiment compares activity patterns across independent image sets. All six participants show significant pattern selectivity for human faces, animal faces, and rectilinear scenes.">
+      <figcaption>
+        <span class="fignum">Fig 3</span>
+        <span><b>Testing the dimensions in a targeted fMRI experiment.</b> (A) Six participants viewed two independent image sets for each dimension. (B) We compared FFA activity patterns within and across dimensions. (C) Each color represents one participant. Larger dots indicate significant pattern selectivity. Contier et al., <em>Current Biology</em> (2026) · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></span>
+      </figcaption>
+    </figure>
+  </div>
+
+  <h2>Why it matters</h2>
+
+  <p>
+    The patterns evoked by human and animal faces were distinct even though they involved overlapping sets of FFA voxels. This suggests that the FFA represents human and animal faces along separate dimensions.
+  </p>
+
+  <p>
+    We can apply the same approach to other visual brain regions. With predictive models and open fMRI datasets, we could automate much of hypothesis generation and screening while researchers guide experimental design, validation, and interpretation.
+  </p>
+
+  <div class="actions">
+    <a class="btn btn-primary" href="https://doi.org/10.1016/j.cub.2026.11.039" target="_blank" rel="noopener">Read the paper <span class="arrow">→</span></a>
+    <a class="btn btn-outline" href="https://github.com/oliver-contier/closedloop" target="_blank" rel="noopener">Code <span class="arrow">→</span></a>
+    <a class="btn btn-outline" href="https://openneuro.org/datasets/ds007791" target="_blank" rel="noopener">fMRI data (OpenNeuro)</a>
+  </div>
+</article>
+
+<section class="next-up">
+  <div class="next-up-label">Next in selected work</div>
+  <a class="next-card" href="work-behaviour-dimensions.html">
+    <div class="nc-top">
+      <span class="nc-journal">Nature Human Behaviour</span>
+      <span class="nc-year">2024</span>
+    </div>
+    <div class="nc-title">Distributed representations of behaviour-derived object dimensions in the human visual system</div>
+    <span class="nc-arrow">Read →</span>
+  </a>
+</section>
 </main>
 
 <footer>
