@@ -7,8 +7,70 @@
  * Static favicons and the social preview are separate files in assets/.
  */
 
-/* Cobalt & ice */
+/* Afterimage Light. Coral for the large type, ink and teal for reading. */
 :root:not([data-palette]),
+[data-palette="afterimage-light"] {
+  --paper: 250, 247, 241;
+  --ink: 29, 22, 43;
+  --brand: 0, 100, 96;
+  --plum: #1d162b;
+  --coral: #ff795f;
+  --shell: #f4e3db;
+  --muted: #484252;
+  --accent-soft: #fff;
+  --accent-border: #ded8d2;
+  --tag: #005b57;
+  --tag-fill: #e1f2eb;
+  --border: rgba(var(--ink), .15);
+  --section-number: #bc412a;
+  --reading: #272133;
+  --button: var(--plum);
+  --hover: #006460;
+
+  & :is(header,.intro,.article-hero) {
+    --paper: 255, 244, 233;
+    --bg: rgb(var(--paper));
+    --fg: var(--plum);
+    --muted: #453b50;
+    --accent: #ac3527;
+    --display-accent: #d93d2b;
+    --border: #1d162b44;
+    --accent-border: #ce9187;
+    --button: var(--plum);
+    --button-text: #fff7e9;
+    --hover: #006460;
+    --badge: #362d41;
+    --badge-border: #1d162b44;
+    --role: #443849;
+    color: var(--fg);
+    background: var(--bg);
+  }
+  & footer {
+    --fg: #fff7e9;
+    --muted: #e6deda;
+    --accent: var(--coral);
+    background: var(--plum);
+    color: var(--fg);
+  }
+  & :is(.nav,.mobile-nav) {border-color:#1d162b22}
+  & .nav-dot {color:var(--display-accent)}
+  & .nav-links a:hover {color:var(--accent)}
+  & .card-figure {box-shadow:none}
+  & .card .tag {border-color:transparent}
+  & #about {background:var(--shell)}
+  & .about-portrait-label {background:#1d162be6;color:#fff7e9}
+  & .about-links .btn-ghost {border-color:#cdbbb8;color:#352d40}
+  & .about-links .btn-ghost:hover {border-color:var(--accent);color:var(--accent)}
+  & #publications {background:#fffdf9}
+  & .pub-list li {border-left-color:#edb3a5}
+  & .article-title .em {color:var(--display-accent)}
+  & .article-body h2::before {background:var(--section-number)}
+  & .article-body .lede .em {color:var(--accent)}
+  & .card:hover,& .next-card:hover {border-color:#94bfb7;box-shadow:0 8px 32px #1d162b0d}
+  & ::selection {background:var(--coral);color:var(--plum)}
+}
+
+/* Cobalt & ice */
 [data-palette="cobalt"] {
   --paper: 244, 247, 255; /* #F4F7FF */
   --ink: 16, 24, 47;      /* #10182F */
