@@ -33,7 +33,7 @@
     "name": "Oliver Contier",
     "jobTitle": "Postdoctoral Researcher",
     "url": "https://olivercontier.com/",
-    "image": "https://olivercontier.com/assets/profile_square.png",
+    "image": "https://olivercontier.com/assets/oliver-contier-2026.png",
     "affiliation": {
       "@type": "Organization",
       "name": "Donders Institute for Brain, Cognition and Behaviour",
@@ -198,7 +198,7 @@
     /* ── About ── */
     .about-grid { display: grid; grid-template-columns: 320px 1fr; gap: clamp(40px, 5vw, 72px); align-items: start; }
     .about-portrait { position: relative; }
-    .about-portrait img { width: 100%; border-radius: 3px; filter: saturate(0.9); }
+    .about-portrait img { width: 100%; border-radius: 3px; height: auto; aspect-ratio: 5 / 6; object-fit: cover; object-position: 25% center; }
     .about-portrait-label {
       position: absolute; bottom: 16px; left: 16px;
       font-size: 11px; color: rgba(255,255,255,0.7);
@@ -263,7 +263,8 @@
     /* ── Responsive ── */
     @media (max-width: 900px) {
       .about-grid { grid-template-columns: 1fr; }
-      .about-portrait img { max-width: 280px; }
+      .about-portrait { width: min(100%, 390px); }
+      .about-portrait img { aspect-ratio: 1 / 1; }
       .bg-grid { grid-template-columns: 1fr; gap: 48px; }
       .cards { grid-template-columns: 1fr; }
     }
@@ -338,7 +339,6 @@ header { position:sticky;top:0;z-index:10; }
 .card-links a {display:inline-flex;align-items:center;min-height:28px;white-space:nowrap}
 .card .card-links {pointer-events:none}
 .card .card-links a {pointer-events:auto}
-.about-portrait img{height:auto}
 .about-text p>a {color:var(--accent); text-decoration-color:var(--accent-border)}
 .about-text p>a:hover{text-decoration-color:var(--accent)}
 .about-text {max-width:81ch}
@@ -347,7 +347,7 @@ header { position:sticky;top:0;z-index:10; }
 :focus-visible {outline:2px solid var(--accent);outline-offset:4px}
 @media(min-width:1200px){.hero-name{font-size:min(6.25vw,120px)}.card .card-links{gap:4px clamp(10px,1vw,16px)}}
 @media(min-width:901px) and (max-width:1199px){.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.card{padding:18px;gap:10px}.card-title{font-size:15px}.card-journal{font-size:10px}.card-top{gap:6px}.card-figure-things{aspect-ratio:2.35}.card-figure-things img{width:62%}.card-links{margin-top:auto;gap:3px 11px}.card-tags{gap:5px}.tag{padding:3px 7px}.about-grid{grid-template-columns:minmax(230px,26vw) 1fr}}
-@media(max-width:900px){.about-portrait{width:fit-content;max-width:100%}.about-portrait img{max-width:min(100%,280px)}.about-grid{gap:30px}}
+@media(max-width:900px){.about-grid{gap:30px}}
 @media(max-width:700px){
  .intro {padding:13px var(--px) 32px}
  .intro .hero-badges {margin:0 0 16px;gap:7px}
@@ -536,8 +536,8 @@ header { position:sticky;top:0;z-index:10; }
   </div>
   <div class="about-grid">
     <div class="about-portrait">
-      <img src="assets/profile_square.png" alt="Portrait of Oliver Contier" width="700" height="707" loading="lazy"/>
-      <div class="about-portrait-label">Leipzig, 2019</div>
+      <img src="assets/oliver-contier-2026.png" alt="Portrait of Oliver Contier" width="642" height="642" loading="lazy"/>
+      <div class="about-portrait-label">2026</div>
     </div>
     <div class="about-text">
       <p>My work focuses on visual cognition: how does the brain transform the complex signal entering our eyes into neural codes that reflect our subjective experience of the world and support every-day behavior?</p>
