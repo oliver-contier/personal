@@ -1,0 +1,115 @@
+/*
+ * Website colors
+ *
+ * To switch the homepage and all three project pages, move the single
+ * ":root:not([data-palette])," line directly above your preferred palette.
+ * To try one locally, set data-palette="teal" on <html> in the inspector.
+ * Static favicons and the social preview are separate files in assets/.
+ */
+
+/* Cobalt & ice */
+:root:not([data-palette]),
+[data-palette="cobalt"] {
+  --paper: 244, 247, 255; /* #F4F7FF */
+  --ink: 16, 24, 47;      /* #10182F */
+  --brand: 35, 72, 224;   /* #2348E0 */
+  --muted: #505c75;
+  --hover: #1534bc;
+  --tag: #1b37b4;
+}
+
+/* Deep teal & ivory */
+[data-palette="teal"] {
+  --paper: 250, 249, 240; /* #FAF9F0 */
+  --ink: 12, 38, 36;      /* #0C2624 */
+  --brand: 0, 108, 96;    /* #006C60 */
+  --muted: #465f59;
+  --hover: #00544a;
+  --tag: #00574e;
+}
+
+/* Vivid teal. Separate the large lettering from the smaller links. */
+[data-palette="vivid"] {
+  --paper: 250, 253, 253; /* #FAFDFD */
+  --ink: 5, 18, 30;       /* #05121E */
+  --brand: 0, 101, 100;   /* #006564 */
+  --muted: #324650;
+  --hover: #00494b;
+  --tag: #005655;
+  --display-accent: #00897e;
+  --button: #00776f;
+  --reading: var(--fg);
+  --role: #182e37;
+  --badge: #122831;
+  --accent-soft: #e6f7f4;
+  --accent-border: #a4d5ce;
+  --tag-fill: #d3efea;
+}
+
+/* Ember & cream */
+[data-palette="ember"] {
+  --paper: 255, 245, 233; /* #FFF5E9 */
+  --ink: 48, 27, 27;      /* #301B1B */
+  --brand: 186, 53, 27;   /* #BA351B */
+  --muted: #725449;
+  --hover: #952510;
+  --tag: #962810;
+}
+
+/* Midnight & lilac */
+[data-palette="midnight"] {
+  color-scheme: dark;
+  --paper: 20, 20, 39;    /* #141427 */
+  --ink: 247, 245, 240;   /* #F7F5F0 */
+  --brand: 189, 169, 255; /* #BDA9FF */
+  --muted: #c2bed6;
+  --hover: #d5caff;
+  --tag: #dacdff;
+  --button-text: var(--bg);
+  --accent-soft: rgba(var(--brand), .087);
+  --accent-border: rgba(var(--brand), .27);
+  --border: rgba(var(--ink), .19);
+}
+
+/* Original purple */
+[data-palette="purple"] {
+  --paper: 255, 253, 248; /* #FFFDF8 */
+  --ink: 16, 12, 30;      /* #100C1E */
+  --brand: 94, 45, 216;   /* #5E2DD8 */
+  --muted: rgba(var(--ink), .58);
+  --hover: oklch(40% .22 285);
+  --tag: #6443ac;
+  --accent-soft: rgba(var(--brand), .07);
+  --accent-border: rgba(var(--brand), .18);
+  --border: rgba(var(--ink), .10);
+  --section-number: rgba(var(--brand), .10);
+  --role: rgba(var(--ink), .70);
+  --badge: rgba(var(--ink), .69);
+  --badge-border: rgba(var(--ink), .17);
+  --reading: rgba(var(--ink), .75);
+  --article-text: rgba(var(--ink), .78);
+}
+
+/* Shared defaults. A palette may override individual values above. */
+:where(:root) {
+  color-scheme: light;
+  --bg: rgb(var(--paper));
+  --fg: rgb(var(--ink));
+  --accent: rgb(var(--brand));
+  --display-accent: var(--accent);
+  --button: var(--accent);
+  --button-text: #fff;
+  --accent-soft: rgba(var(--brand), .06);
+  --accent-border: rgba(var(--brand), .21);
+  --tag-fill: var(--accent-soft);
+  --border: rgba(var(--ink), .13);
+  --section-number: rgba(var(--brand), .15);
+  --role: rgba(var(--ink), .78);
+  --badge: rgba(var(--ink), .80);
+  --badge-border: rgba(var(--ink), .23);
+  --reading: rgba(var(--ink), .85);
+  --article-text: var(--reading);
+}
+
+::selection { background: var(--button); color: var(--button-text); }
+

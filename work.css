@@ -1,12 +1,5 @@
-/* ── Tokens (shared with main) ── */
+/* ── Layout ── */
 :root {
-  --bg: #fffdf8;
-  --fg: #100c1e;
-  --accent: #5e2dd8;
-  --accent-soft: rgba(94,45,216,0.07);
-  --accent-border: rgba(94,45,216,0.18);
-  --muted: rgba(16,12,30,0.45);
-  --border: rgba(16,12,30,0.1);
   --px: clamp(24px, 5vw, 80px);
   --display: clamp(40px, 5.6vw, 80px);
 }
@@ -32,7 +25,7 @@ a:hover { color: var(--accent); }
   position: sticky; top: 0; z-index: 50;
   display: flex; justify-content: space-between; align-items: center;
   padding: 18px var(--px);
-  background: rgba(255,253,248,0.92);
+  background: rgba(var(--paper), .94);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
 }
@@ -87,7 +80,7 @@ a:hover { color: var(--accent); }
   margin-bottom: clamp(20px, 2.5vw, 32px);
   text-wrap: balance;
 }
-.article-title .em { color: var(--accent); }
+.article-title .em { color: var(--display-accent); }
 
 .article-byline {
   font-size: clamp(14px, 1.3vw, 16px);
@@ -120,7 +113,7 @@ a:hover { color: var(--accent); }
 .article-body p {
   font-size: clamp(16px, 1.2vw, 18px);
   line-height: 1.75;
-  color: rgba(16,12,30,0.78);
+  color: var(--article-text);
   text-wrap: pretty;
 }
 .article-body h2 {
@@ -220,8 +213,8 @@ figcaption b { color: var(--fg); font-weight: 600; }
   margin-top: 12px;
 }
 .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 24px; border-radius: 3px; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none; transition: all 0.15s; font-family: 'Inter', sans-serif; }
-.btn-primary { background: var(--accent); color: #fff; border: 1.5px solid var(--accent); }
-.btn-primary:hover { background: oklch(40% 0.22 285); border-color: oklch(40% 0.22 285); color: #fff; }
+.btn-primary { background: var(--button); color: var(--button-text); border: 1.5px solid var(--button); }
+.btn-primary:hover { background: var(--hover); border-color: var(--hover); color: var(--button-text); }
 .btn-outline { background: transparent; color: var(--fg); border: 1.5px solid var(--border); }
 .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
 .btn .arrow { transition: transform 0.15s; }
@@ -249,7 +242,7 @@ figcaption b { color: var(--fg); font-weight: 600; }
   color: inherit;
   transition: transform 0.18s, box-shadow 0.18s;
 }
-.next-card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(94,45,216,0.1); color: inherit; }
+.next-card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(var(--brand), .11); color: inherit; }
 .next-card .nc-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .next-card .nc-journal { font-size: 11px; font-weight: 700; color: var(--accent); letter-spacing: 0.07em; text-transform: uppercase; }
 .next-card .nc-year { font-size: 12px; color: var(--muted); }

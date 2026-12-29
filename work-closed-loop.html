@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/palettes.css">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="icon" type="image/png" sizes="256x256" href="assets/favicon-256.png">
   <link rel="apple-touch-icon" href="assets/favicon-256.png">
@@ -16,12 +17,11 @@
     .nav-burger { display: none; background: none; border: none; cursor: pointer; padding: 6px; }
     .nav-burger span { display: block; width: 22px; height: 2px; background: var(--fg); margin: 4px 0; border-radius: 1px; transition: all 0.2s; }
 
-    .mobile-nav { display: none; flex-direction: column; gap: 4px; padding: 12px var(--px) 16px; background: rgba(255,253,248,0.98); border-bottom: 1px solid var(--border); }
+    .mobile-nav { display: none; flex-direction: column; gap: 4px; padding: 12px var(--px) 16px; background: rgba(var(--paper), .99); border-bottom: 1px solid var(--border); }
     .mobile-nav.open { display: flex; }
     .mobile-nav a { font-size: 16px; font-weight: 500; color: var(--fg); text-decoration: none; padding: 8px 0; border-bottom: 1px solid var(--border); }
     .mobile-nav a:last-child { border: none; }
 
-    body { --muted: rgba(16,12,30,0.58); }
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     .meta-journal { text-decoration: none; }
     .meta-journal:hover { text-decoration: underline; }
