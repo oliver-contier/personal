@@ -7,25 +7,25 @@
  * Static favicons and the social preview are separate files in assets/.
  */
 
-/* Afterimage Light. Coral for the large type, ink and teal for reading. */
+/* Afterimage Light. Plum labels, peach tags and dark coral links. */
 :root:not([data-palette]),
 [data-palette="afterimage-light"] {
   --paper: 250, 247, 241;
   --ink: 29, 22, 43;
-  --brand: 0, 100, 96;
+  --brand: 172, 53, 39;
   --plum: #1d162b;
   --coral: #ff795f;
   --shell: #f4e3db;
   --muted: #484252;
   --accent-soft: #fff;
   --accent-border: #ded8d2;
-  --tag: #005b57;
-  --tag-fill: #e1f2eb;
+  --tag: var(--plum);
+  --tag-fill: #fce6da;
   --border: rgba(var(--ink), .15);
   --section-number: #bc412a;
   --reading: #272133;
   --button: var(--plum);
-  --hover: #006460;
+  --hover: #953427;
 
   & :is(header,.intro,.article-hero) {
     --paper: 255, 244, 233;
@@ -38,7 +38,7 @@
     --accent-border: #ce9187;
     --button: var(--plum);
     --button-text: #fff7e9;
-    --hover: #006460;
+    --hover: #953427;
     --badge: #362d41;
     --badge-border: #1d162b44;
     --role: #443849;
@@ -65,8 +65,16 @@
   & .pub-list li {border-left-color:#edb3a5}
   & .article-title .em {color:var(--display-accent)}
   & .article-body h2::before {background:var(--section-number)}
-  & .article-body .lede .em {color:var(--accent)}
-  & .card:hover,& .next-card:hover {border-color:#94bfb7;box-shadow:0 8px 32px #1d162b0d}
+  & :is(.card-journal, .nc-journal, .meta-journal:not(a), .tl-year, .pub-section h3,
+        .fignum, .statstrip .n, .callout-label, .article-body .lede .em) {
+    color: var(--plum);
+  }
+  & .article-hero .meta-tag {
+    background: var(--tag-fill);
+    color: var(--plum);
+    border-color: transparent;
+  }
+  & .card:hover,& .next-card:hover {border-color:#e4ac99;box-shadow:0 8px 32px #1d162b0d}
   & ::selection {background:var(--coral);color:var(--plum)}
 }
 
